@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ancient Forts of India</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+<style>
+body { font-family: Arial, sans-serif; }
+#map { height: 100vh; }
+
+.card {
+  background:white;
+  padding:25px;
+  border-radius:15px;
+  box-shadow:0 4px 10px rgba(0,0,0,0.2);
+}
+
+.fort-img {
+  width:100%;
+  height:260px;
+  object-fit:cover;
+  border-radius:12px;
+  margin-bottom:15px;
+}
+
+h3 { color: #92400e; margin-top: 1.25rem; }
+ul { margin-top: 0.75rem; }
+</style>
+</head>
+<body class="bg-[#F8F1E3]">
+
+<!-- HOME -->
+<div id="homePage">
+  <div class="bg-stone-800 text-white p-6 text-center">
+    <h1 class="text-4xl font-bold">🏰 Ancient Forts of India</h1>
+    <p>Before Shivaji Maharaj Era</p>
+  </div>
+
+  <div class="p-6 max-w-5xl mx-auto">
+
+    <div class="card mb-6">
+      <h2 class="text-3xl font-bold mb-4">Importance of Ancient Forts</h2>
+      <p class="mb-4">Ancient Indian forts were not just buildings for war. They were complete centers of power, serving multiple important purposes.</p>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <div>
+          <h3 class="font-semibold">1. Military Importance (Defense)</h3>
+          <p>Protection of the kingdom from enemies. Built on hills, cliffs, or near rivers for natural defense. High, thick stone walls, moats, and watchtowers made them very difficult to capture.</p>
+        </div>
+        <div>
+          <h3 class="font-semibold">2. Administrative Importance</h3>
+          <p>Forts acted as capital cities. Kings lived inside and ran the entire kingdom from there — royal court, taxation, justice, and governance.</p>
+        </div>
+        <div>
+          <h3 class="font-semibold">3. Economic Importance (Trade & Wealth)</h3>
+          <p>Controlled important trade routes, collected taxes from merchants, and safely stored gold, grains, and valuables.</p>
+        </div>
+        <div>
+          <h3 class="font-semibold">4. Cultural & Religious Importance</h3>
+          <p>Had temples, palaces, carvings, and gardens. Centers of art, music, literature, and religion (e.g., Rajgir linked to Buddha & Mahavira).</p>
+        </div>
+        <div>
+          <h3 class="font-semibold">5. Social Importance</h3>
+          <p>Provided shelter and safety to people during wars or disasters. Many soldiers, artisans, priests, and families lived inside the forts.</p>
+        </div>
+        <div>
+          <h3 class="font-semibold">6. Strategic Importance</h3>
+          <p>Built at key locations (hilltops, river confluences, mountain passes) for better visibility and control over surrounding territories.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card text-center">
+      <h2 class="text-2xl font-bold mb-4">Explore the Forts</h2>
+      <button onclick="openMap()" class="bg-amber-700 text-white px-6 py-3 rounded text-lg">
+        Open Map 🗺️
+      </button>
+    </div>
+
+  </div>
+</div>
+
+<!-- MAP -->
+<div id="mapPage" class="hidden">
+  <button onclick="goHome()" class="m-3 bg-amber-700 text-white px-4 py-2 rounded">⬅ Back</button>
+  <div id="map"></div>
+</div>
+
+<!-- INFO -->
+<div id="infoPage" class="hidden p-6">
+  <button onclick="goBack()" class="mb-4 bg-amber-700 text-white px-4 py-2 rounded">⬅ Back</button>
+  <div id="infoContent"></div>
+</div>
+
+<script>
+// MAP
+var map = L.map('map').setView([22.5, 78.9], 5);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+
+// Updated Forts Data with all new information
+const forts = [
+ {
+name:"Kangra Fort",
+coords:[32.10,76.27],
+info:`
+<div class="card">
+
+<img src="https://i0.wp.com/himtimes.com/wp-content/uploads/2015/08/Kangra-Fort-himachal.jpg?ssl=1" class="fort-img">
+
+<h2 class="text-3xl font-bold mb-4">Kangra Fort</h2>
+
+<h3 class="font-semibold text-xl mt-3">Location</h3>
+<p>
+Kangra Fort is located in Kangra, in the state of Himachal Pradesh.
+It is built on a steep hill at the confluence of the Banganga River and Majhi River,
+surrounded by the Dhauladhar Range.
+</p>
+
+<h3 class="font-semibold text-xl mt-3">Historical Importance</h3>
+<ul class="list-disc ml-6">
+<li>One of the oldest forts in India (around 4000 years old)</li>
+<li>Represents early fort architecture and military planning</li>
+<li>Stronghold of the Katoch Dynasty, one of the oldest royal dynasties</li>
+<li>Major center of political power in northern India</li>
+<li>Important trade and economic hub controlling Himalayan routes</li>
+<li>Famous for its immense wealth and temple treasures</li>
+</ul>
+
+<h3 class="font-semibold text-xl mt-3">Built, Captured and Renovated</h3>
+<ul class="list-disc ml-6">
+<li><b>Built:</b> Originally constructed by the Katoch Dynasty using large stone blocks</li>
+<li>Expanded over time with walls, gates, temples, and palaces</li>
+
+<li><b>Captured:</b>
+<ul class="list-disc ml-6">
+<li>1009 AD – Invaded by Mahmud of Ghazni</li>
+<li>14th century – Controlled by Tughlaq Dynasty</li>
+<li>1620 – Captured by Mughal emperor Jahangir</li>
+<li>Early 1800s – Taken by Maharaja Ranjit Singh</li>
+<li>1846 – Captured by the British</li>
+</ul>
+</li>
+
+<li><b>Renovated:</b>
+<ul class="list-disc ml-6">
+<li>Minor repairs by different rulers</li>
+<li>Major destruction occurred during the 1905 Kangra earthquake</li>
+<li>Many parts remain in ruins today</li>
+</ul>
+</li>
+</ul>
+
+<h3 class="font-semibold text-xl mt-3">Battles and Events</h3>
+<ul class="list-disc ml-6">
+<li>1009 AD – Mahmud of Ghazni looted the fort</li>
+<li>14th Century – Captured by Tughlaq rulers</li>
+<li>1620 – Mughal emperor Jahangir captured it after a long siege</li>
+<li>1807–1809 – Attacked by Gurkhas, later taken by Ranjit Singh</li>
+<li>1846 – British captured the fort</li>
+<li>1905 – Severe destruction due to earthquake</li>
+</ul>
+
+<h3 class="font-semibold text-xl mt-3">Structure and Architecture</h3>
+<ul class="list-disc ml-6">
+<li>Built using large stone blocks and strong masonry</li>
+<li>Spread over a large area on a steep rocky hill</li>
+<li>Protected by valleys and rivers on three sides</li>
+
+<li><b>Gates and Entrances:</b>
+<ul class="list-disc ml-6">
+<li>Ranjit Singh Gate</li>
+<li>Ahani Gate</li>
+<li>Darshani Gate</li>
+<li>Zig-zag narrow pathways for defense</li>
+</ul>
+</li>
+
+<li><b>Defensive Features:</b>
+<ul class="list-disc ml-6">
+<li>High thick walls</li>
+<li>Watchtowers and bastions</li>
+<li>Multi-layered defense system</li>
+</ul>
+</li>
+
+<li><b>Internal Structures:</b>
+<ul class="list-disc ml-6">
+<li>Temples (Lakshmi Narayan, Ambika Devi)</li>
+<li>Palaces and courtyards</li>
+<li>Storage and military areas</li>
+</ul>
+</li>
+</ul>
+
+<h3 class="font-semibold text-xl mt-3">Unique Features</h3>
+<ul class="list-disc ml-6">
+<li>Built at river confluence for natural protection</li>
+<li>Strong multi-layered defense system</li>
+<li>Narrow zig-zag entry paths</li>
+<li>Ancient temples inside the fort</li>
+<li>Offers scenic views of the Himalayas</li>
+</ul>
+
+<h3 class="font-semibold text-xl mt-3">Water System</h3>
+<ul class="list-disc ml-6">
+<li><b>Rainwater Harvesting:</b> Collected through stone channels</li>
+<li><b>Reservoirs:</b> Large storage tanks for daily use</li>
+<li><b>Wells:</b> Provided continuous groundwater supply</li>
+<li><b>Natural Sources:</b> Nearby Banganga and Majhi rivers</li>
+</ul>
+
+<h3 class="font-semibold text-xl mt-3">Present Condition</h3>
+<ul class="list-disc ml-6">
+<li>Mostly in ruins due to the 1905 earthquake</li>
+<li>Maintained by Archaeological Survey of India</li>
+<li>Popular tourist attraction</li>
+</ul>
+
+<h3 class="font-semibold text-xl mt-3">Interesting Facts</h3>
+<ul class="list-disc ml-6">
+<li>One of the oldest forts in India</li>
+<li>Known for hidden treasures</li>
+<li>Considered nearly invincible in ancient times</li>
+<li>Offers stunning Himalayan views</li>
+</ul>
+
+</div>
+`
+},
+  {
+name:"Rajgir Fort",
+coords:[25.03,85.42],
+info:`
+<div class="card">
+
+<img src="https://hblimg.mmtcdn.com/content/hubble/img/rajgirdestimages/mmt/activities/m_Ajatshatru_Fort_1_l_289_640.jpg" class="fort-img">
+
+<h2 class="text-3xl font-bold mb-4">Rajgir Fort</h2>
+
+<h3 class="font-semibold text-xl mt-3">Name</h3>
+<p>
+Rajgir Fort is one of the oldest fortifications in India.
+It is associated with the ancient city of Rajagriha, the capital of the Magadha Empire.
+</p>
+
+<h3 class="font-semibold text-xl mt-3">Location</h3>
+<p>
+Rajgir Fort is located in Rajgir in the state of Bihar.
+It is surrounded by a group of hills known as the Rajgir Hills.
+The fort structure spreads across valleys and hills, forming a natural defensive boundary.
+</p>
+
+<h3 class="font-semibold text-xl mt-3">Historical Importance</h3>
+<ul class="list-disc ml-6">
+<li>One of the oldest fortifications in India (around 1000 BCE or earlier)</li>
+<li>Represents early urban planning and defense systems</li>
+<li>Capital of the powerful Magadha Empire</li>
+<li>Ruled by kings like Bimbisara and Ajatashatru</li>
+<li>Important political and administrative center</li>
+<li>Closely associated with Gautama Buddha and Mahavira</li>
+<li>Important religious center for Buddhism and Jainism</li>
+<li>Strong military stronghold due to surrounding hills</li>
+</ul>
+
+<h3 class="font-semibold text-xl mt-3">Built, Captured and Renovated</h3>
+<ul class="list-disc ml-6">
+<li><b>Built:</b> Constructed by the rulers of the Magadha kingdom</li>
+<li>Built using Cyclopean masonry (large undressed stones without mortar)</li>
+<li>Walls extend nearly 40 km across hills and valleys</li>
+
+<li><b>Captured:</b>
+<ul class="list-disc ml-6">
+<li>Ruled by Magadha kings like Bimbisara and Ajatashatru</li>
+<li>Later came under the Maurya Empire</li>
+<li>Lost importance after capital shifted to Pataliputra</li>
+</ul>
+</li>
+
+<li><b>Renovated:</b>
+<ul class="list-disc ml-6">
+<li>No major large-scale renovations recorded</li>
+<li>Most structure remained original</li>
+<li>Natural wear and time caused damage</li>
+</ul>
+</li>
+</ul>
+
+<h3 class="font-semibold text-xl mt-3">Battles and Events</h3>
+<ul class="list-disc ml-6">
+<li>Ancient conflicts during Magadha rule</li>
+<li>Expansion of Magadha under Ajatashatru</li>
+<li>Rise of Mauryan power in the region</li>
+<li>Decline after shift of capital</li>
+</ul>
+
+<h3 class="font-semibold text-xl mt-3">Structure and Architecture</h3>
+<ul class="list-disc ml-6">
+<li>Built using massive natural stones without mortar</li>
+<li>Spread across hills forming a large boundary wall</li>
+<li>Follows the natural shape of the terrain</li>
+
+<li><b>Gates and Entrances:</b>
+<ul class="list-disc ml-6">
+<li>Entry through narrow mountain passes</li>
+<li>Natural pathways acted as gateways</li>
+<li>Difficult for enemies to access</li>
+</ul>
+</li>
+
+<li><b>Defensive Features:</b>
+<ul class="list-disc ml-6">
+<li>Walls built on hilltops for visibility</li>
+<li>Natural hills acted as barriers</li>
+<li>Long continuous wall system increased security</li>
+</ul>
+</li>
+
+<li><b>Internal Structures:</b>
+<ul class="list-disc ml-6">
+<li>Ancient settlements</li>
+<li>Religious sites</li>
+<li>Caves and pathways</li>
+<li>Open habitation spaces</li>
+</ul>
+</li>
+</ul>
+
+<h3 class="font-semibold text-xl mt-3">Unique Features</h3>
+<ul class="list-disc ml-6">
+<li>One of the longest ancient stone walls in India</li>
+<li>Built using Cyclopean masonry (without cement)</li>
+<li>Completely surrounded by hills</li>
+<li>Strong combination of natural and man-made defense</li>
+</ul>
+
+<h3 class="font-semibold text-xl mt-3">Water System</h3>
+<ul class="list-disc ml-6">
+<li><b>Rainwater Collection:</b> Stored in natural depressions</li>
+<li><b>Reservoirs:</b> Small tanks and ponds for long storage</li>
+<li><b>Wells and Springs:</b> Natural springs provided water</li>
+<li><b>Natural Sources:</b> Streams and famous hot water springs</li>
+</ul>
+
+<h3 class="font-semibold text-xl mt-3">Present Condition</h3>
+<ul class="list-disc ml-6">
+<li>Mostly in ruins today</li>
+<li>Cyclopean walls still visible across hills</li>
+<li>Maintained by Archaeological Survey of India</li>
+<li>Important tourist and historical site</li>
+</ul>
+
+<h3 class="font-semibold text-xl mt-3">Interesting Facts</h3>
+<ul class="list-disc ml-6">
+<li>One of the oldest fortifications in India</li>
+<li>Walls stretch nearly 40 km</li>
+<li>Associated with Buddhism and Jainism</li>
+<li>Built without using mortar</li>
+<li>Surrounded by scenic hills</li>
+</ul>
+
+</div>
+`
+},
+  {
+name:"Chittorgarh Fort",
+coords:[24.88,74.63],
+info:`
+<div class="card">
+
+<img src="https://www.tripsavvy.com/thmb/U9qaiU_zqscdHH2HQnM-dV5wnPM=/960x0/filters:no_upscale():max_bytes(150000):strip_icc()/GettyImages-500073087-5ba09b5446e0fb0050f96f8b.jpg" class="fort-img">
+
+<h2 class="text-3xl font-bold mb-4">Chittorgarh Fort</h2>
+
+<h3 class="font-semibold text-xl mt-3">Name</h3>
+<p>
+Chittorgarh Fort is one of the largest and most historic forts in India.
+It is known as a symbol of Rajput pride, courage, and sacrifice.
+</p>
+
+<h3 class="font-semibold text-xl mt-3">Location</h3>
+<p>
+Chittorgarh Fort is located in Chittorgarh in the state of Rajasthan.
+It is built on a hill about 180 meters high.
+The fort spreads over a large plateau and is surrounded by steep cliffs,
+forming a strong natural defense.
+</p>
+
+<h3 class="font-semibold text-xl mt-3">Historical Importance</h3>
+<ul class="list-disc ml-6">
+<li>Capital of the Mewar Kingdom</li>
+<li>Ruled by great kings like Rana Kumbha and Maharana Pratap</li>
+<li>Symbol of Rajput bravery, pride, and sacrifice</li>
+<li>Important political and cultural center</li>
+<li>Associated with Rani Padmini and Meerabai</li>
+<li>Major military stronghold of Rajputs</li>
+</ul>
+
+<h3 class="font-semibold text-xl mt-3">Built, Captured and Renovated</h3>
+<ul class="list-disc ml-6">
+<li><b>Built:</b> Constructed in the 7th century CE</li>
+<li>Originally by rulers like Chitrangad Mori</li>
+<li>Expanded by Rajput rulers like Rana Kumbha</li>
+
+<li><b>Captured:</b>
+<ul class="list-disc ml-6">
+<li>1303 – Alauddin Khilji</li>
+<li>1535 – Bahadur Shah of Gujarat</li>
+<li>1568 – Mughal emperor Akbar</li>
+</ul>
+</li>
+
+<li><b>Renovated:</b>
+<ul class="list-disc ml-6">
+<li>Improved by Rajput rulers</li>
+<li>Some parts restored in modern times</li>
+<li>Many structures still remain original</li>
+</ul>
+</li>
+</ul>
+
+<h3 class="font-semibold text-xl mt-3">Battles and Events</h3>
+<ul class="list-disc ml-6">
+<li>Three major sieges of Chittorgarh</li>
+<li>Acts of bravery by Rajput warriors</li>
+<li>Famous Jauhar (self-sacrifice) events</li>
+<li>Continuous resistance against invaders</li>
+</ul>
+
+<h3 class="font-semibold text-xl mt-3">Structure and Architecture</h3>
+<ul class="list-disc ml-6">
+<li>Spread over 700 acres</li>
+<li>Long boundary walls (~13 km)</li>
+<li>Built using stone and limestone</li>
+<li>Follows natural hill terrain</li>
+
+<li><b>Gates and Entrances:</b>
+<ul class="list-disc ml-6">
+<li>7 massive gates (Pols)</li>
+<li>Strongly guarded entry points</li>
+<li>Designed to slow down enemies</li>
+</ul>
+</li>
+
+<li><b>Defensive Features:</b>
+<ul class="list-disc ml-6">
+<li>High walls and watchtowers</li>
+<li>Hilltop location for visibility</li>
+<li>Strong fortification system</li>
+</ul>
+</li>
+
+<li><b>Internal Structures:</b>
+<ul class="list-disc ml-6">
+<li>Palaces and temples</li>
+<li>Vijay Stambh and Kirti Stambh</li>
+<li>Water reservoirs</li>
+<li>Residential areas</li>
+</ul>
+</li>
+</ul>
+
+<h3 class="font-semibold text-xl mt-3">Unique Features</h3>
+<ul class="list-disc ml-6">
+<li>Largest fort in India</li>
+<li>UNESCO World Heritage Site</li>
+<li>Combination of military and cultural architecture</li>
+<li>Massive hilltop structure</li>
+<li>Known for heroic history</li>
+</ul>
+
+<h3 class="font-semibold text-xl mt-3">Water System</h3>
+<ul class="list-disc ml-6">
+<li><b>Rainwater Collection:</b> Stored in tanks and reservoirs</li>
+<li><b>Reservoirs:</b> Around 84 water bodies originally</li>
+<li><b>Wells:</b> Provided daily water supply</li>
+<li><b>Natural Source:</b> Famous Gaumukh Reservoir</li>
+</ul>
+
+<h3 class="font-semibold text-xl mt-3">Present Condition</h3>
+<ul class="list-disc ml-6">
+<li>Mostly preserved with some ruins</li>
+<li>Maintained by Archaeological Survey of India</li>
+<li>Major tourist attraction</li>
+<li>Recognized as a heritage site</li>
+</ul>
+
+<h3 class="font-semibold text-xl mt-3">Interesting Facts</h3>
+<ul class="list-disc ml-6">
+<li>Largest fort in India</li>
+<li>Witnessed three major sieges</li>
+<li>Known for Jauhar traditions</li>
+<li>Associated with Meerabai</li>
+<li>Shape of fort resembles a fish</li>
+</ul>
+
+</div>
+`
+},
+  {
+name:"Daulatabad Fort",
+coords:[19.94,75.21],
+info:`
+<div class="card">
+
+<img src="https://i0.wp.com/azureskyfollows.com/wp-content/uploads/2017/08/66-daulatabad-fort-aurangabad-maharashtra-india-azure-sky-follows.jpeg?resize=960%2C640" class="fort-img">
+
+<h2 class="text-3xl font-bold mb-4">Daulatabad Fort</h2>
+
+<h3 class="font-semibold text-xl mt-3">Name</h3>
+<p>
+Daulatabad means "City of Fortune" or "Abode of Wealth".
+It was originally known as Devagiri (Hill of Gods).
+The name was changed by Sultan Muhammad bin Tughlaq after he captured it and tried to make it his capital.
+</p>
+
+<h3 class="font-semibold text-xl mt-3">Location</h3>
+<p>
+The fort is located in Daulatabad village near Aurangabad, Maharashtra, India.
+It stands on a 200-meter high conical hill.
+The lower slopes were cut to create 50-meter vertical sides, making it extremely difficult to climb.
+</p>
+
+<h3 class="font-semibold text-xl mt-3">Historical Importance</h3>
+<ul class="list-disc ml-6">
+<li>Important due to its central location in India</li>
+<li>Controlled trade routes and movement</li>
+<li>Served as a major administrative and military center</li>
+<li>Known as one of the most unconquerable forts in India</li>
+<li>Famous for the capital shift by Muhammad bin Tughlaq</li>
+<li>Symbol of India’s rich and complex history</li>
+</ul>
+
+<h3 class="font-semibold text-xl mt-3">Built, Captured and Renovated</h3>
+<ul class="list-disc ml-6">
+<li><b>Built:</b> Originally built by the Yadava Dynasty (as Devagiri)</li>
+
+<li><b>Captured:</b>
+<ul class="list-disc ml-6">
+<li>Captured by Delhi Sultanate under Muhammad bin Tughlaq</li>
+<li>Later controlled by Bahmani, Mughal, and Deccan rulers</li>
+</ul>
+</li>
+
+<li><b>Renovated:</b>
+<ul class="list-disc ml-6">
+<li>Improved by various rulers over time</li>
+<li>Fortifications strengthened and expanded</li>
+</ul>
+</li>
+</ul>
+
+<h3 class="font-semibold text-xl mt-3">Battles and Events</h3>
+<ul class="list-disc ml-6">
+<li>Siege of Daulatabad (1633) by Mughal forces under Shah Jahan</li>
+<li>End of Nizam Shahi dynasty after Mughal victory</li>
+<li>Important role in Deccan power struggles</li>
+</ul>
+
+<h3 class="font-semibold text-xl mt-3">Structure and Architecture</h3>
+<ul class="list-disc ml-6">
+<li>Built on a 200-meter conical hill</li>
+<li>Three layers of fortification:
+<ul class="list-disc ml-6">
+<li>Amberkot (outer wall)</li>
+<li>Mahakot (middle wall)</li>
+<li>Kalakot (inner citadel)</li>
+</ul>
+</li>
+
+<li><b>Defensive Features:</b>
+<ul class="list-disc ml-6">
+<li>Deep moats (sometimes filled with crocodiles)</li>
+<li>Spiked gates to stop elephant attacks</li>
+<li>Strategic cannons for long-range defense</li>
+<li>The “Andheri” – dark maze-like tunnel to confuse enemies</li>
+</ul>
+</li>
+</ul>
+
+<h3 class="font-semibold text-xl mt-3">Unique Features</h3>
+<ul class="list-disc ml-6">
+<li>Built on a steep conical hill</li>
+<li>Complex single-path defense system</li>
+<li>Famous Andheri tunnel</li>
+<li>Massive Chand Minar tower</li>
+<li>Considered one of India’s most impregnable forts</li>
+</ul>
+
+<h3 class="font-semibold text-xl mt-3">Water System</h3>
+<ul class="list-disc ml-6">
+<li>Advanced rainwater harvesting system</li>
+<li>Rock-cut cisterns and storage tanks</li>
+<li>Hathi Haud (large water reservoir)</li>
+<li>Ensured water supply during long sieges</li>
+</ul>
+
+<h3 class="font-semibold text-xl mt-3">Present Condition</h3>
+<ul class="list-disc ml-6">
+<li>Well preserved and protected by Archaeological Survey of India</li>
+<li>Popular tourist attraction</li>
+<li>Most structures remain intact</li>
+<li>Some outer walls show signs of aging</li>
+</ul>
+
+<h3 class="font-semibold text-xl mt-3">Interesting Facts</h3>
+<ul class="list-disc ml-6">
+<li>Originally called Devagiri</li>
+<li>One of the strongest forts in India</li>
+<li>Famous for its advanced defense systems</li>
+<li>Includes maze-like tunnels and traps</li>
+<li>Key site in Deccan history</li>
+</ul>
+
+</div>
+`
+},
+  {
+name:"Badami Fort",
+coords:[15.92,75.68],
+info:`
+<div class="card">
+
+<img src="https://magikindia.com/wp-content/uploads/2017/03/badami-fort-1200x800.jpg" class="fort-img">
+
+<h2 class="text-3xl font-bold mb-4">Badami Fort</h2>
+
+<h3 class="font-semibold text-xl mt-3">Name</h3>
+<p>
+Name: Badami Fort  
+Old Name: Vatapi (ancient name of Badami)  
+Meaning: The name “Badami” is believed to be linked to the reddish almond-colored sandstone hills surrounding the region.  
+In ancient times, the place was known as Vatapi, the capital of the Early Chalukyas.
+</p>
+
+<h3 class="font-semibold text-xl mt-3">Location</h3>
+<p>
+State: Karnataka  
+District: Bagalkot District  
+Town: Badami  
+Type: Hill Fort  
+
+The fort is built on rocky red sandstone hills overlooking Agastya Lake and the historic temples of Badami.
+It is located around 2 km from the main town area.
+</p>
+
+<h3 class="font-semibold text-xl mt-3">Historical Importance</h3>
+<ul class="list-disc ml-6">
+<li>One of the most important early medieval forts in South India</li>
+<li>Capital stronghold of the Early Chalukya dynasty</li>
+<li>Protected the city of Vatapi (Badami), a major political and cultural center</li>
+<li>Important from 6th to 8th century CE</li>
+<li>Controlled trade and movement across the Deccan region</li>
+<li>Combination of military and cultural importance</li>
+</ul>
+
+<h3 class="font-semibold text-xl mt-3">Built, Captured and Renovated</h3>
+<ul class="list-disc ml-6">
+<li><b>Built:</b> 6th century CE by Early Chalukyas, especially Pulakeshin I</li>
+
+<li><b>Captured / Controlled by:</b>
+<ul class="list-disc ml-6">
+<li>Pallavas (after defeating Pulakeshin II)</li>
+<li>Vijayanagara Empire</li>
+<li>Bahmani rulers</li>
+<li>Adil Shahi dynasty</li>
+<li>Tipu Sultan of Mysore</li>
+<li>Marathas and later the British</li>
+</ul>
+</li>
+
+<li><b>Renovated:</b>
+<ul class="list-disc ml-6">
+<li>Modified and used by different dynasties over time</li>
+<li>Later additions made during Mysore and Maratha periods</li>
+</ul>
+</li>
+</ul>
+
+<h3 class="font-semibold text-xl mt-3">Battles and Events</h3>
+<ul class="list-disc ml-6">
+<li>Foundation by Pulakeshin I (c. 543 CE)</li>
+<li>Development under Pulakeshin II</li>
+<li>Pallava invasion (642 CE) and capture of Vatapi</li>
+<li>Later conflicts during Deccan and Mysore-Maratha period</li>
+</ul>
+
+<h3 class="font-semibold text-xl mt-3">Structure and Architecture</h3>
+<ul class="list-disc ml-6">
+<li>Built using red sandstone rock</li>
+<li>Hilltop defensive fort with natural cliffs</li>
+<li>Twin hill fort system (north and south hills)</li>
+
+<li><b>Defensive Features:</b>
+<ul class="list-disc ml-6">
+<li>Fort walls along rock edges</li>
+<li>Bastions and watch points</li>
+<li>Steep stairways and narrow entrances</li>
+</ul>
+</li>
+
+<li><b>Internal Structures:</b>
+<ul class="list-disc ml-6">
+<li>Upper Shivalaya and Lower Shivalaya temples</li>
+<li>Granaries and storage rooms</li>
+<li>Rock-cut chambers and passages</li>
+<li>Water reservoirs</li>
+</ul>
+</li>
+</ul>
+
+<h3 class="font-semibold text-xl mt-3">Unique Features</h3>
+<ul class="list-disc ml-6">
+<li>Built on red sandstone cliffs</li>
+<li>Overlooks Agastya Lake and cave temples</li>
+<li>Combination of fort + cave architecture + temples</li>
+<li>Natural rocky protection acts as walls</li>
+<li>Panoramic scenic views</li>
+</ul>
+
+<h3 class="font-semibold text-xl mt-3">Water System</h3>
+<ul class="list-disc ml-6">
+<li>Rock-cut water tanks and reservoirs</li>
+<li>Agastya Lake as major water source</li>
+<li>Stored water for use during sieges</li>
+<li>Efficient natural water management system</li>
+</ul>
+
+<h3 class="font-semibold text-xl mt-3">Present Condition</h3>
+<ul class="list-disc ml-6">
+<li>Mostly in ruins but many parts still visible</li>
+<li>Protected monument under Archaeological Survey of India</li>
+<li>Popular tourist attraction</li>
+<li>Visited along with Aihole and Pattadakal</li>
+</ul>
+
+<h3 class="font-semibold text-xl mt-3">Interesting Facts</h3>
+<ul class="list-disc ml-6">
+<li>Ancient name was Vatapi</li>
+<li>One of the oldest hill forts in Karnataka</li>
+<li>Twin hill fort system</li>
+<li>Unique mix of temple and military architecture</li>
+<li>Famous for red sandstone landscape</li>
+</ul>
+
+</div>
+`
+},
+  {
+name:"Kalinjar Fort",
+coords:[24.99,80.49],
+info:`
+<div class="card">
+
+<img src="https://www.pannalive.com/wp-content/uploads/tourist-places/kalinjar-fort-banda.jpg" class="fort-img">
+
+<h2 class="text-3xl font-bold mb-4">Kalinjar Fort</h2>
+
+<h3 class="font-semibold text-xl mt-3">Name</h3>
+<p>
+Kalinjar Fort gets its name from the Sanskrit words “Kaal” (time/death) and “Jar” (destroyer),
+meaning “destroyer of time.” It is associated with Lord Shiva (Neelkanth), believed to have conquered death.
+It is one of the most ancient and historically significant forts in India.
+</p>
+
+<h3 class="font-semibold text-xl mt-3">Location</h3>
+<p>
+Kalinjar Fort is located in Banda district, Uttar Pradesh, India.
+It is situated in the Vindhya mountain range on an isolated rocky hill.
+The fort stands at a height of about 375 meters above sea level, providing strong natural defense.
+</p>
+
+<h3 class="font-semibold text-xl mt-3">Historical Importance</h3>
+<ul class="list-disc ml-6">
+<li>Major stronghold of the Chandela dynasty</li>
+<li>Important religious and historical center</li>
+<li>Many rulers including Mughals and Afghans tried to capture it</li>
+<li>Sher Shah Suri died here in 1545 during an attack</li>
+<li>Remained unconquered for a long period due to strong defenses</li>
+</ul>
+
+<h3 class="font-semibold text-xl mt-3">Built, Captured and Renovated</h3>
+<ul class="list-disc ml-6">
+<li><b>Built:</b> Developed mainly by the Chandela dynasty</li>
+
+<li><b>Captured:</b>
+<ul class="list-disc ml-6">
+<li>Attacked by Sher Shah Suri (who died here)</li>
+<li>Later came under Mughal control during Akbar’s reign</li>
+</ul>
+</li>
+
+<li><b>Renovated:</b>
+<ul class="list-disc ml-6">
+<li>Maintained and modified by different rulers over time</li>
+<li>Some structures preserved, others in ruins</li>
+</ul>
+</li>
+</ul>
+
+<h3 class="font-semibold text-xl mt-3">Battles and Events</h3>
+<ul class="list-disc ml-6">
+<li>Multiple battles between dynasties</li>
+<li>Sher Shah Suri’s death during siege (1545)</li>
+<li>Became an important Mughal military base</li>
+</ul>
+
+<h3 class="font-semibold text-xl mt-3">Structure and Architecture</h3>
+<ul class="list-disc ml-6">
+<li>Hilltop fortress with natural rocky protection</li>
+<li>Thick stone walls and massive gates</li>
+
+<li><b>Gates and Entrances:</b>
+<ul class="list-disc ml-6">
+<li>Alamgir Darwaza</li>
+<li>Ganesh Dwar</li>
+<li>Hanuman Dwar</li>
+</ul>
+</li>
+
+<li><b>Defensive Features:</b>
+<ul class="list-disc ml-6">
+<li>Steep rocky slopes</li>
+<li>Watchtowers for surveillance</li>
+<li>Narrow entry paths</li>
+</ul>
+</li>
+
+<li><b>Internal Structures:</b>
+<ul class="list-disc ml-6">
+<li>Temples and palaces</li>
+<li>Water tanks</li>
+<li>Rock-cut sculptures</li>
+</ul>
+</li>
+</ul>
+
+<h3 class="font-semibold text-xl mt-3">Unique Features</h3>
+<ul class="list-disc ml-6">
+<li>Famous Neelkanth Temple dedicated to Lord Shiva</li>
+<li>Ancient rock-cut sculptures and inscriptions</li>
+<li>Panoramic views of surrounding region</li>
+<li>Combination of religious and military importance</li>
+</ul>
+
+<h3 class="font-semibold text-xl mt-3">Water System</h3>
+<ul class="list-disc ml-6">
+<li>Advanced rainwater harvesting system</li>
+<li>Rock-cut tanks and reservoirs</li>
+<li>Ensured water supply during long sieges</li>
+</ul>
+
+<h3 class="font-semibold text-xl mt-3">Present Condition</h3>
+<ul class="list-disc ml-6">
+<li>Protected monument under Archaeological Survey of India</li>
+<li>Many structures still preserved</li>
+<li>Some parts in ruins</li>
+<li>Popular tourist and historical site</li>
+</ul>
+
+<h3 class="font-semibold text-xl mt-3">Interesting Facts</h3>
+<ul class="list-disc ml-6">
+<li>One of the oldest forts in India</li>
+<li>Strong historical and religious significance</li>
+<li>Known for powerful defense system</li>
+<li>Symbol of India’s rich cultural heritage</li>
+</ul>
+
+</div>
+`
+},
+  {
+name:"Gwalior Fort",
+coords:[26.23,78.17],
+info:`
+<div class="card">
+
+<img src="https://media.tripinvites.com/places/gwalior/gwalior-fort/gwalior-fort-featured.jpg" class="fort-img">
+
+<h2 class="text-3xl font-bold mb-4">Gwalior Fort</h2>
+
+<h3 class="font-semibold text-xl mt-3">Location</h3>
+<p>
+Gwalior Fort is located in the city of Gwalior in the state of Madhya Pradesh, India.
+It is built on a steep rocky hill that rises about 100 meters above the surrounding plains.
+The fort is spread across a long sandstone plateau and is surrounded by steep cliffs on all sides, providing strong natural protection.
+</p>
+
+<h3 class="font-semibold text-xl mt-3">Historical Importance</h3>
+<ul class="list-disc ml-6">
+<li>One of the most powerful and unconquerable forts in India</li>
+<li>Political and cultural center ruled by Tomars, Mughals, and Marathas</li>
+<li>Symbol of strength and power, called the “Gibraltar of India”</li>
+<li>Played an important role in medieval Indian history</li>
+</ul>
+
+<h3 class="font-semibold text-xl mt-3">Built, Captured and Renovated</h3>
+<ul class="list-disc ml-6">
+<li><b>Built:</b> Origin dates back to ancient times (around 6th century)</li>
+<li>Developed mainly by Raja Man Singh Tomar</li>
+<li><b>Captured:</b> Delhi Sultanate, Mughals (Akbar), and later Marathas</li>
+<li><b>Renovated:</b> Expanded and modified by different rulers over time</li>
+</ul>
+
+<h3 class="font-semibold text-xl mt-3">Battles and Events</h3>
+<ul class="list-disc ml-6">
+<li>Major conflicts between Mughal and Maratha powers</li>
+<li>Important military stronghold in central India</li>
+<li>Played key role in regional power struggles</li>
+</ul>
+
+<h3 class="font-semibold text-xl mt-3">Structure and Architecture</h3>
+<ul class="list-disc ml-6">
+<li>Built using sandstone and limestone</li>
+<li>Located on a large plateau with steep cliffs</li>
+<li>Strong defensive walls and watchtowers</li>
+<li>Important structures include:
+    <ul class="list-disc ml-6">
+        <li>Man Mandir Palace</li>
+        <li>Sas Bahu Temple</li>
+        <li>Jain rock-cut statues</li>
+    </ul>
+</li>
+</ul>
+
+<h3 class="font-semibold text-xl mt-3">Unique Features</h3>
+<ul class="list-disc ml-6">
+<li>Built on a high rocky hill with strong natural defense</li>
+<li>Combination of military strength and artistic beauty</li>
+<li>Famous for carved palaces and temples</li>
+<li>One of the longest continuously inhabited forts</li>
+</ul>
+
+<h3 class="font-semibold text-xl mt-3">Water System</h3>
+<ul class="list-disc ml-6">
+<li>Rainwater harvesting system</li>
+<li>Water tanks and reservoirs inside the fort</li>
+<li>Wells for regular supply</li>
+<li>Ensured water availability during long sieges</li>
+</ul>
+
+<h3 class="font-semibold text-xl mt-3">Present Condition</h3>
+<ul class="list-disc ml-6">
+<li>Well preserved with some ruins</li>
+<li>Maintained by Archaeological Survey of India</li>
+<li>Major tourist attraction in Madhya Pradesh</li>
+</ul>
+
+<h3 class="font-semibold text-xl mt-3">Interesting Facts</h3>
+<ul class="list-disc ml-6">
+<li>Known as the “Gibraltar of India”</li>
+<li>One of the most invincible forts</li>
+<li>Massive Jain statues carved into rock</li>
+<li>Visible from far distances due to height</li>
+</ul>
+
+</div>
+`
+}
+];
+
+// Add markers
+forts.forEach(f => {
+  let marker = L.marker(f.coords).addTo(map);
+  marker.bindPopup(`<b>${f.name}</b><br><button onclick="openInfo('${f.name}')" class="text-blue-600 underline">View Detailed Info</button>`);
+});
+
+// Navigation Functions
+function openMap(){
+  homePage.style.display = "none";
+  mapPage.classList.remove("hidden");
+  setTimeout(() => map.invalidateSize(), 300);
+}
+
+function goHome(){
+  homePage.style.display = "block";
+  mapPage.classList.add("hidden");
+}
+
+function openInfo(name){
+  let fort = forts.find(f => f.name === name);
+  if (fort) {
+    mapPage.classList.add("hidden");
+    infoPage.classList.remove("hidden");
+    infoContent.innerHTML = fort.info;
+  }
+}
+
+function goBack(){
+  infoPage.classList.add("hidden");
+  mapPage.classList.remove("hidden");
+  setTimeout(() => map.invalidateSize(), 300);
+}
+</script>
+
+</body>
+</html>
